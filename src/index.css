@@ -1,0 +1,339 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'Space Grotesk', monospace;
+
+  /* Premium Real Estate Light Theme Color Palette */
+  --bg-primary: #f5f8fc;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #e8f0fe;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  
+  /* Real Estate Reassuring Accents */
+  --accent-blue: #2563eb;       /* Elegant Royal Blue */
+  --accent-indigo: #4f46e5;     /* Premium Deep Indigo */
+  --accent-gold: #d97706;       /* Luxury Amber/Gold */
+  --accent-gold-glow: rgba(217, 119, 6, 0.08);
+  --accent-emerald: #10b981;    /* Available status green */
+  --accent-rose: #ef4444;       /* Sold status red */
+  --accent-amber: #f59e0b;      /* Rented status amber */
+  
+  /* Clean Card Values */
+  --glass-bg: #ffffff;
+  --glass-border: rgba(37, 99, 235, 0.12);
+  --glass-shadow: rgba(148, 163, 184, 0.12);
+  
+  --radius-sm: 10px;
+  --radius-md: 20px;
+  --radius-lg: 30px;
+  --radius-full: 9999px;
+  
+  --transition-smooth: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-blue);
+}
+
+/* Property/Chat Card Panel Style */
+.glass-panel {
+  background: var(--bg-secondary);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 12px 30px -5px var(--glass-shadow), 0 8px 12px -6px var(--glass-shadow);
+  border-radius: var(--radius-md);
+  transition: var(--transition-smooth), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, box-shadow;
+}
+
+.glass-panel:hover {
+  transform: translateY(-4px);
+  border-color: rgba(37, 99, 235, 0.24);
+  box-shadow: 0 20px 40px -5px rgba(37, 99, 235, 0.12), 0 8px 16px -8px rgba(79, 70, 229, 0.18);
+}
+
+.text-gradient-indigo {
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-indigo));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, var(--accent-gold), #b45309);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(37, 99, 235, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(37, 99, 235, 0.22);
+  }
+}
+
+@keyframes typing {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes bounceLeftRight {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-6px); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.pulse-active {
+  animation: pulseGlow 2.5s infinite ease-in-out;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-slide-in {
+  animation: fadeSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Chat text formats */
+.message-markdown h1,
+.message-markdown h2,
+.message-markdown h3 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--text-primary);
+}
+
+.message-markdown h3 {
+  font-size: 1.05rem;
+}
+
+.message-markdown p {
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+}
+
+.message-markdown p:last-child {
+  margin-bottom: 0;
+}
+
+.message-markdown ul,
+.message-markdown ol {
+  margin-left: 18px;
+  margin-bottom: 6px;
+}
+
+.message-markdown li {
+  margin-bottom: 3px;
+  font-size: 0.82rem;
+}
+
+.message-markdown strong {
+  color: var(--accent-indigo);
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-indigo));
+  color: #ffffff;
+  font-weight: 700;
+  padding: 12px 24px;
+  border-radius: var(--radius-sm);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  transition: var(--transition-smooth);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(79, 70, 229, 0.25);
+}
+
+.btn-secondary {
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  border: 1.5px solid var(--glass-border);
+  font-weight: 700;
+  padding: 12px 24px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  transition: var(--transition-smooth);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-primary);
+  border-color: var(--text-muted);
+}
+
+/* Custom Scrollbar for horizontal slider in chat */
+.horizontal-scroll {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 8px 4px 12px 4px;
+  margin-top: 8px;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+}
+
+.horizontal-scroll::-webkit-scrollbar {
+  height: 4px;
+}
+
+.horizontal-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: var(--radius-full);
+}
+
+/* Mobile Responsive Adjustments & Fluid Layouts */
+@media (max-width: 768px) {
+  .support-desk-indicator {
+    display: none !important;
+  }
+  
+  /* Make main section paddings fluid and smaller for mobile screens */
+  section {
+    padding: 30px 16px !important;
+  }
+  
+  .glass-panel {
+    padding: 24px !important; /* Decrease large padding on mobile */
+  }
+}
+
+@media (max-width: 640px) {
+  .chat-widget-panel {
+    bottom: 0 !important;
+    right: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    height: -webkit-fill-available !important;
+    border-radius: 0 !important;
+    border: none !important;
+  }
+  
+  .chat-suggestion-pill {
+    display: none !important;
+  }
+  
+  .chat-toggle-container {
+    bottom: 16px !important;
+    right: 16px !important;
+  }
+  
+  section {
+    padding: 20px 12px !important;
+  }
+
+  /* Compact Header status items on mobile */
+  .status-text, .verified-text {
+    display: none !important;
+  }
+  .ai-status-indicator, .verified-badge-indicator {
+    padding: 8px !important;
+    gap: 0 !important;
+    border-radius: 50% !important;
+    width: 32px;
+    height: 32px;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Keep AI status active pulse, just simplified as a small dot indicator */
+  .ai-status-indicator {
+    border: none !important;
+    background: transparent !important;
+    width: 20px;
+    height: 20px;
+    padding: 0 !important;
+  }
+  
+  /* Touch devices smooth scroll momentum */
+  .horizontal-scroll {
+    -webkit-overflow-scrolling: touch;
+  }
+}
